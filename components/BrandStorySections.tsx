@@ -45,12 +45,12 @@ export function BrandStorySections({
         <div className="container-shell grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="relative overflow-hidden rounded-[2rem] bg-gringo-red-orange p-8 shadow-ember md:p-12">
             <div className="absolute right-[-80px] top-[-80px] h-72 w-72 rounded-full bg-gringo-gold/35 blur-2xl" />
-            <span className="relative z-10 text-xs font-black uppercase tracking-[0.24em] text-white/70">{promo.eyebrow}</span>
-            <h2 className="display-heading relative z-10 mt-5 max-w-xl text-7xl font-bold leading-[0.86] text-white md:text-8xl">
+            <span className="relative z-10 block text-xs font-black uppercase leading-6 tracking-[0.24em] text-white/70">{promo.eyebrow}</span>
+            <h2 className="display-heading relative z-10 mt-7 max-w-[42rem] text-7xl font-bold leading-[1.1] text-white md:text-8xl md:leading-[1.04]">
               {promo.title}
             </h2>
-            <p className="relative z-10 mt-6 max-w-lg text-lg leading-8 text-white/78">{promo.text}</p>
-            <a className="relative z-10 mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-gringo-dark px-6 text-sm font-black uppercase tracking-[0.14em] text-white transition hover:-translate-y-1" href="#">
+            <p className="relative z-10 mt-8 max-w-lg text-lg leading-9 text-white/78">{promo.text}</p>
+            <a className="relative z-10 mt-10 inline-flex min-h-14 items-center gap-3 rounded-full bg-gringo-dark px-6 text-sm font-black uppercase tracking-[0.14em] text-white transition hover:-translate-y-1" href="#">
               {promo.cta} <ArrowRight size={18} />
             </a>
           </div>

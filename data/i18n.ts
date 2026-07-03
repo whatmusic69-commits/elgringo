@@ -168,7 +168,7 @@ export const translations: Record<Language, SiteCopy> = {
       { name: "Old El Paso Taco Kit", price: "€4.99", badge: "New", image: "/products/old-el-paso-taco-kit.png", hasImage: true, colors: ["#f1c24d", "#c94a24"] }
     ],
     visit: {
-      title: "Apmeklē mūsu veikalu Rīgā!",
+      title: "Apmeklē mūsu veikalu pie Rīgas!",
       text: "Plašs klāsts klātienē un draudzīga atmosfēra.",
       cta: "Kā mūs atrast"
     },
@@ -179,7 +179,7 @@ export const translations: Record<Language, SiteCopy> = {
         { title: "Īsti produkti", text: "Tikai oriģināli produkti no ASV un Meksikas" },
         { title: "Liels izvēles klāsts", text: "Vairāk nekā 1000 produktu dažādām gaumēm" },
         { title: "Ātra piegāde", text: "Piegāde visā Latvijā 1-3 darba dienu laikā" },
-        { title: "Fiziskais veikals", text: "Apmeklē mūsu veikalu Rīgā" },
+        { title: "Fiziskais veikals", text: "Apmeklē mūsu veikalu pie Rīgas" },
         { title: "Draudzīgs serviss", text: "Mēs vienmēr palīdzēsim izvēlēties labāko" }
       ]
     },
@@ -221,7 +221,7 @@ export const translations: Record<Language, SiteCopy> = {
       items: [
         { question: "Vai piegādājat visā Latvijā?", answer: "Jā, pasūtījumus piegādājam visā Latvijā 1-3 darba dienu laikā." },
         { question: "Vai produkti ir oriģināli?", answer: "Jā, sortimentā ir tikai oriģināli produkti no uzticamiem piegādātājiem." },
-        { question: "Vai var iepirkties klātienē?", answer: "Jā, vari apmeklēt mūsu veikalu Rīgā un izvēlēties produktus uz vietas." }
+        { question: "Vai var iepirkties klātienē?", answer: "Jā, vari apmeklēt mūsu veikalu pie Rīgas un izvēlēties produktus uz vietas." }
       ]
     },
     newsletter: {
@@ -237,7 +237,7 @@ export const translations: Record<Language, SiteCopy> = {
       infoTitle: "Informācija",
       info: ["Par mums", "Piegāde un apmaksa", "Atgriešana", "Privātuma politika", "Lietošanas noteikumi"],
       contactsTitle: "Kontakti",
-      address: "Matīsa iela 35?, Rīga",
+      address: "Pie Rīgas, Latvija",
       phone: "+371 25 123 123",
       email: "info@elgringo.lv",
       followTitle: "Seko mums",
@@ -314,7 +314,7 @@ export const translations: Record<Language, SiteCopy> = {
       { name: "Old El Paso Taco Kit", price: "€4.99", badge: "New", image: "/products/old-el-paso-taco-kit.png", hasImage: true, colors: ["#f1c24d", "#c94a24"] }
     ],
     visit: {
-      title: "Visit our store in Riga!",
+      title: "Visit our store near Riga!",
       text: "A wide selection in person and a friendly atmosphere.",
       cta: "How to find us"
     },
@@ -325,7 +325,7 @@ export const translations: Record<Language, SiteCopy> = {
         { title: "Authentic products", text: "Only original products from the USA and Mexico" },
         { title: "Wide selection", text: "More than 1000 products for different tastes" },
         { title: "Fast delivery", text: "Delivery across Latvia within 1-3 business days" },
-        { title: "Physical store", text: "Visit our store in Riga" },
+        { title: "Physical store", text: "Visit our store near Riga" },
         { title: "Friendly service", text: "We will always help you choose the best option" }
       ]
     },
@@ -367,7 +367,7 @@ export const translations: Record<Language, SiteCopy> = {
       items: [
         { question: "Do you deliver across Latvia?", answer: "Yes, orders are delivered across Latvia within 1-3 business days." },
         { question: "Are the products authentic?", answer: "Yes, the assortment includes only original products from trusted suppliers." },
-        { question: "Can I shop in person?", answer: "Yes, you can visit our Riga store and choose products on site." }
+        { question: "Can I shop in person?", answer: "Yes, you can visit our store near Riga and choose products on site." }
       ]
     },
     newsletter: {
@@ -383,7 +383,7 @@ export const translations: Record<Language, SiteCopy> = {
       infoTitle: "Information",
       info: ["About us", "Delivery and payment", "Returns", "Privacy policy", "Terms of use"],
       contactsTitle: "Contacts",
-      address: "Matisa street 35?, Riga",
+      address: "Near Riga, Latvia",
       phone: "+371 25 123 123",
       email: "info@elgringo.lv",
       followTitle: "Follow us",
