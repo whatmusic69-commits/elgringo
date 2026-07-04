@@ -156,6 +156,7 @@ export const translations: Record<Language, SiteCopy> = {
       addToCart: "Pievienot grozam",
       badges: {
         "Best Seller": "Top prece",
+        "TOP PRECE": "Top prece",
         Hot: "Ass",
         New: "Jauns"
       }
@@ -302,6 +303,7 @@ export const translations: Record<Language, SiteCopy> = {
       addToCart: "Add to cart",
       badges: {
         "Best Seller": "Best Seller",
+        "TOP PRECE": "Top product",
         Hot: "Hot",
         New: "New"
       }

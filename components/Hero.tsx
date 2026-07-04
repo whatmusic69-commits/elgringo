@@ -24,7 +24,7 @@ export function Hero({ copy }: { copy: SiteCopy["hero"] }) {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#products"
+              href="#catalog"
               className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gringo-red-orange px-7 text-sm font-black uppercase tracking-[0.14em] text-white shadow-ember transition hover:-translate-y-1 hover:bg-gringo-orange"
             >
               {copy.primaryCta} <ArrowRight size={18} />

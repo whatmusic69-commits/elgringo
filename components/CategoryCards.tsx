@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Category } from "@/data/categories";
 
@@ -12,7 +13,7 @@ export function CategoryCards({
   categories: Category[];
 }) {
   return (
-    <section className="cream-section py-20 md:py-28">
+    <section id="catalog" className="cream-section scroll-mt-8 py-20 md:py-28">
       <div className="container-shell">
         <div className="mb-10 flex items-end justify-between gap-6">
           <h2 className="display-heading text-5xl font-bold leading-none text-gringo-dark md:text-7xl">
@@ -57,12 +58,12 @@ export function CategoryCards({
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href="#"
+                  <Link
+                    href={`/products?origin=${encodeURIComponent(category.title)}#product-list`}
                     className="inline-flex items-center gap-3 rounded-full bg-gringo-cream px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-gringo-dark transition group-hover:bg-gringo-gold"
                   >
                     {viewAll} <ArrowRight size={16} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>
