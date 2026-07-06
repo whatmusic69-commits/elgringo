@@ -174,6 +174,38 @@ a {
   box-shadow: 0 26px 48px rgba(18, 11, 7, 0.28);
 }
 
+.about-hero-shine {
+  background: linear-gradient(
+    115deg,
+    transparent 0 45%,
+    rgba(243, 234, 220, 0.02) 48%,
+    rgba(243, 234, 220, 0.13) 50%,
+    rgba(243, 234, 220, 0.02) 52%,
+    transparent 55% 100%
+  );
+  background-size: 240% 100%;
+  animation: about-shine 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes about-shine {
+  0%,
+  42% {
+    background-position: 120% 0;
+    opacity: 0.45;
+  }
+
+  62% {
+    background-position: -80% 0;
+    opacity: 1;
+  }
+
+  100% {
+    background-position: -80% 0;
+    opacity: 0.45;
+  }
+}
+
 @media (max-width: 640px) {
   .container-shell {
     width: min(100% - 24px, 1180px);

@@ -73,7 +73,7 @@ export function AboutClient() {
       <Header copy={copy} language={language} onLanguageChange={setLanguage} />
 
       <section className="hero-texture shelf-lines relative overflow-hidden pt-32 text-gringo-cream md:pt-36">
-        <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_0_54%,rgba(243,234,220,0.08)_54%_55%,transparent_55%)]" />
+        <div className="about-hero-shine absolute inset-0" />
         <div className="container-shell relative z-10 grid min-h-[660px] items-center gap-12 py-16 lg:grid-cols-[1fr_0.85fr]">
           <div className="max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-3 border-l-4 border-gringo-red-orange bg-white/7 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-gringo-gold">
@@ -129,11 +129,11 @@ export function AboutClient() {
             </h2>
             <p className="mt-6 text-lg leading-8 text-gringo-dark/68">{about.story}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid content-start gap-3 sm:grid-cols-3">
             {about.stats.map((stat) => (
-              <div key={stat.label} className="rounded-[1.25rem] bg-gringo-dark p-6 text-gringo-cream shadow-warm-xl">
-                <span className="display-heading block text-5xl font-bold text-gringo-gold">{stat.value}</span>
-                <span className="mt-3 block text-sm font-bold uppercase tracking-[0.12em] text-gringo-cream/62">{stat.label}</span>
+              <div key={stat.label} className="rounded-[1rem] bg-gringo-dark p-4 text-gringo-cream shadow-warm-xl">
+                <span className="display-heading block text-4xl font-bold leading-none text-gringo-gold">{stat.value}</span>
+                <span className="mt-2 block text-[0.7rem] font-bold uppercase leading-4 tracking-[0.12em] text-gringo-cream/62">{stat.label}</span>
               </div>
             ))}
           </div>

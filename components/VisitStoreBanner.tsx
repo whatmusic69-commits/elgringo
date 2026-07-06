@@ -9,7 +9,7 @@ const mapEmbedUrl =
 
 export function VisitStoreBanner({ copy }: { copy: SiteCopy["visit"] }) {
   return (
-    <section id="visit" className="cream-section px-0 pb-20 md:pb-28">
+    <section id="visit" className="cream-section px-0 py-20 md:py-28">
       <div className="container-shell">
         <div className="relative overflow-hidden rounded-[2rem] bg-gringo-dark p-6 text-gringo-cream shadow-warm-xl md:p-8 lg:p-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(224,85,43,0.38),transparent_28%),linear-gradient(135deg,rgba(243,234,220,0.1),transparent_44%)]" />

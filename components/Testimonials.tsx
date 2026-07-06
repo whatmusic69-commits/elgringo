@@ -3,7 +3,7 @@ import type { SiteCopy } from "@/data/i18n";
 
 export function Testimonials({ copy }: { copy: SiteCopy["testimonials"] }) {
   return (
-    <section className="cream-section pb-20 md:pb-28">
+    <section className="cream-section py-20 md:py-28">
       <div className="container-shell">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <h2 className="display-heading text-5xl font-bold leading-none text-gringo-dark md:text-7xl">
