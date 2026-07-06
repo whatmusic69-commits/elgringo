@@ -1,4 +1,5 @@
 import { ArrowRight, Mail, Plus } from "lucide-react";
+import Link from "next/link";
 import type { SiteCopy } from "@/data/i18n";
 
 export function BrandStorySections({
@@ -27,14 +28,15 @@ export function BrandStorySections({
             </div>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {brands.items.map((brand, index) => (
-                <div
+                <Link
+                  href={`/products?brand=${encodeURIComponent(brand)}#product-list`}
                   key={brand}
                   className="group flex min-h-24 items-center justify-center rounded-[1.25rem] border border-gringo-dark/10 bg-white/70 px-4 text-center shadow-[0_14px_36px_rgba(25,18,12,0.08)] transition hover:-translate-y-1 hover:border-gringo-red-orange/45 hover:bg-gringo-dark"
                 >
                   <span className={`display-heading text-3xl font-bold leading-none transition group-hover:text-gringo-cream ${index % 3 === 0 ? "text-gringo-red-orange" : "text-gringo-dark"}`}>
                     {brand}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

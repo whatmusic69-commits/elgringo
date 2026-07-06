@@ -10,11 +10,12 @@ type ProductsPageProps = {
   searchParams: Promise<{
     origin?: string;
     search?: string;
+    brand?: string;
   }>;
 };
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const { origin, search } = await searchParams;
+  const { origin, search, brand } = await searchParams;
 
-  return <ProductsClient initialOrigin={origin} initialSearch={search} />;
+  return <ProductsClient initialOrigin={origin} initialSearch={search} initialBrand={brand} />;
 }

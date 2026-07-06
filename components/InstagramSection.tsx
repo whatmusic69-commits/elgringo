@@ -10,6 +10,8 @@ const tileColors = [
   ["#11100d", "#d6a24a"]
 ];
 
+const instagramUrl = "https://www.instagram.com/elgringoveikals/";
+
 export function InstagramSection({ copy }: { copy: SiteCopy["instagram"] }) {
   return (
     <section className="cream-section py-20 md:py-28">
@@ -21,7 +23,12 @@ export function InstagramSection({ copy }: { copy: SiteCopy["instagram"] }) {
             </h2>
             <p className="mt-3 text-lg font-bold text-gringo-orange">{copy.subtitle}</p>
           </div>
-          <a href="#" className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.14em] text-gringo-orange transition hover:text-gringo-dark">
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.14em] text-gringo-orange transition hover:text-gringo-dark"
+          >
             {copy.cta} <ArrowRight size={17} />
           </a>
         </div>
@@ -31,7 +38,9 @@ export function InstagramSection({ copy }: { copy: SiteCopy["instagram"] }) {
 
             return (
             <a
-              href="#"
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
               key={`${one}-${two}-${label}`}
               className="photo-tile group relative flex aspect-square min-w-[72%] snap-start items-end overflow-hidden rounded-[1.5rem] p-5 shadow-warm-xl transition hover:-translate-y-2 md:min-w-0"
               style={

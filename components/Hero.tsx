@@ -1,5 +1,6 @@
 import { ArrowRight, PackageCheck, Star, Truck } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { SiteCopy } from "@/data/i18n";
 
 const benefitIcons = [Truck, PackageCheck, Star];
@@ -23,12 +24,12 @@ export function Hero({ copy }: { copy: SiteCopy["hero"] }) {
             {copy.description}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#catalog"
+            <Link
+              href="/products#product-list"
               className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gringo-red-orange px-7 text-sm font-black uppercase tracking-[0.14em] text-white shadow-ember transition hover:-translate-y-1 hover:bg-gringo-orange"
             >
               {copy.primaryCta} <ArrowRight size={18} />
-            </a>
+            </Link>
             <a
               href="#visit"
               className="inline-flex min-h-14 items-center justify-center rounded-full border border-gringo-cream/25 px-7 text-sm font-black uppercase tracking-[0.14em] text-gringo-cream transition hover:-translate-y-1 hover:border-gringo-gold hover:text-gringo-gold"

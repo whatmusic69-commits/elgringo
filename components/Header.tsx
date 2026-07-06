@@ -99,7 +99,13 @@ export function Header({
           <Menu size={22} />
         </button>
 
-        <Link href="/" className="flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => {
+            window.location.href = "/";
+          }}
+          className="flex items-center gap-4 text-left"
+        >
           <span className="relative h-16 w-28 overflow-hidden md:h-20 md:w-36">
             <Image
               src={logoImage}
@@ -118,7 +124,7 @@ export function Header({
               {copy.header.logoSubtitle}
             </span>
           </span>
-        </Link>
+        </button>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {copy.nav.map((item, index) => (

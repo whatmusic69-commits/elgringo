@@ -50,7 +50,7 @@ export function VisitStoreBanner({ copy }: { copy: SiteCopy["visit"] }) {
               <div className="absolute left-6 top-6 rounded-full bg-gringo-dark/82 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-gringo-gold shadow-ember backdrop-blur">
                 EL GRINGO Country Store
               </div>
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl bg-gringo-dark/82 px-4 py-3 text-sm font-bold text-gringo-cream shadow-2xl backdrop-blur">
+              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl bg-gringo-cream/92 px-4 py-3 text-sm font-bold text-gringo-dark shadow-2xl backdrop-blur">
                 <span className="flex items-center gap-2">
                   <MapPin size={17} className="text-gringo-red-orange" />
                   57.0446868, 24.3166244

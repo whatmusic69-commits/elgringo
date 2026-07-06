@@ -67,6 +67,10 @@ const extraProducts: Product[] = [
 const catalogProducts = [...products, ...extraProducts];
 const categories = ["Visi", "Snacks", "Candy", "Drinks", "Sauces", "Meal Kits"];
 const origins = ["Visas valstis", "USA", "Mexico", "Europe"];
+const allBrands = [
+  "Visi zīmoli",
+  ...Array.from(new Set(catalogProducts.map((product) => product.brand).filter((brand): brand is string => Boolean(brand))))
+];
 const sortOptions = [
   { label: "Populārākie", value: "popular" },
   { label: "Cena augoši", value: "price-asc" },
@@ -79,17 +83,21 @@ function numericPrice(product: Product) {
 
 export function ProductsClient({
   initialOrigin = "Visas valstis",
-  initialSearch = ""
+  initialSearch = "",
+  initialBrand = "Visi zīmoli"
 }: {
   initialOrigin?: string;
   initialSearch?: string;
+  initialBrand?: string;
 }) {
   const [language, setLanguage] = useState<Language>("lv");
   const [category, setCategory] = useState("Visi");
   const [origin, setOrigin] = useState(origins.includes(initialOrigin) ? initialOrigin : "Visas valstis");
+  const [brand, setBrand] = useState(initialBrand);
   const [query, setQuery] = useState(initialSearch);
   const [sort, setSort] = useState("popular");
   const copy = translations[language];
+  const brandOptions = allBrands.includes(brand) ? allBrands : [brand, ...allBrands];
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -97,6 +105,7 @@ export function ProductsClient({
     return catalogProducts
       .filter((product) => category === "Visi" || product.category === category)
       .filter((product) => origin === "Visas valstis" || product.origin === origin)
+      .filter((product) => brand === "Visi zīmoli" || product.brand === brand)
       .filter((product) => {
         if (!normalizedQuery) {
           return true;
@@ -117,23 +126,23 @@ export function ProductsClient({
 
         return 0;
       });
-  }, [category, origin, query, sort]);
+  }, [brand, category, origin, query, sort]);
 
   return (
     <main className="min-h-screen bg-gringo-dark">
       <Header copy={copy} language={language} onLanguageChange={setLanguage} />
 
-      <section className="hero-texture shelf-lines relative overflow-hidden pt-32 text-gringo-cream md:pt-36">
+      <section className="hero-texture shelf-lines relative overflow-hidden pt-28 text-gringo-cream md:pt-32">
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_0_54%,rgba(243,234,220,0.08)_54%_55%,transparent_55%)]" />
-        <div className="container-shell relative z-10 py-16 md:py-20">
+        <div className="container-shell relative z-10 py-10 md:py-12">
           <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-3 border-l-4 border-gringo-red-orange bg-white/7 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-gringo-gold">
+            <div className="mb-4 inline-flex items-center gap-3 border-l-4 border-gringo-red-orange bg-white/7 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-gringo-gold">
               Veikals
             </div>
-            <h1 className="display-heading text-[3.2rem] font-bold leading-[1.02] text-gringo-cream sm:text-[4.5rem] lg:text-[5.6rem]">
+            <h1 className="display-heading text-[2.7rem] font-bold leading-[1.04] text-gringo-cream sm:text-[3.75rem] lg:text-[4.5rem]">
               El Gringo produktu katalogs
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-gringo-cream/76">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-gringo-cream/76">
               Izvēlies uzkodas, dzērienus, mērces un saldumus no USA, Mexico un Europe plauktiem.
             </p>
           </div>
@@ -149,6 +158,7 @@ export function ProductsClient({
             </div>
             <FilterGroup title="Kategorijas" options={categories} value={category} onChange={setCategory} />
             <FilterGroup title="Izcelsme" options={origins} value={origin} onChange={setOrigin} />
+            <FilterGroup title="Zīmoli" options={brandOptions} value={brand} onChange={setBrand} />
           </aside>
 
           <div>
@@ -205,6 +215,20 @@ export function ProductsClient({
                   </button>
                 ))}
               </div>
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {brandOptions.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setBrand(item)}
+                    className={`h-10 shrink-0 rounded-full px-4 text-xs font-black uppercase tracking-[0.12em] ${
+                      brand === item ? "bg-gringo-gold text-gringo-dark" : "bg-white/72 text-gringo-dark"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="mb-5 flex items-center justify-between gap-4 text-gringo-dark">
@@ -213,14 +237,23 @@ export function ProductsClient({
             </div>
 
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.name}
-                  product={product}
-                  addToCartLabel={copy.popular.addToCart}
-                  badgeLabel={copy.popular.badges[product.badge]}
-                />
-              ))}
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.name}
+                    product={product}
+                    addToCartLabel={copy.popular.addToCart}
+                    badgeLabel={copy.popular.badges[product.badge]}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full rounded-[1.5rem] bg-white/72 p-8 text-center shadow-[0_18px_45px_rgba(25,18,12,0.08)]">
+                  <h2 className="text-xl font-black text-gringo-dark">Šādu produktu nav</h2>
+                  <p className="mt-3 text-sm leading-6 text-gringo-dark/58">
+                    Pašlaik katalogā nav produktu ar izvēlēto filtru. Izvēlies citu zīmolu, kategoriju vai valsti.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
